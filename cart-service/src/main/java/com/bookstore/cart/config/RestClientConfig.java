@@ -1,0 +1,20 @@
+package com.bookstore.cart.config;
+
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestClient;
+
+// Настройка RestClient для вызовов других сервисов
+@Configuration
+public class RestClientConfig {
+
+    @Bean
+    @ConditionalOnMissingBean
+    public RestClient.Builder restClientBuilder(
+            AuthPropagationInterceptor authPropagationInterceptor
+    ) {
+        return RestClient.builder()
+                .requestInterceptor(authPropagationInterceptor);
+    }
+}
